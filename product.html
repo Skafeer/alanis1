@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - الأنيس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: #F0F2F5;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            color: #FFFFFF;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.2);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', Arial, sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .product-container {
+            background: #FFFFFF;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .product-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            padding: 40px;
+        }
+
+        /* Product Image */
+        .product-image-section {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .main-image {
+            width: 100%;
+            height: 400px;
+            background: #F0F2F5;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            color: #65676B;
+            overflow: hidden;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 15px;
+        }
+
+        .image-thumbnails {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .thumbnail {
+            width: 80px;
+            height: 80px;
+            background: #F0F2F5;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .thumbnail:hover,
+        .thumbnail.active {
+            border-color: #1877F2;
+            transform: scale(1.05);
+        }
+
+        /* Product Info */
+        .product-info-section {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .product-title {
+            color: #050505;
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .product-price {
+            color: #1877F2;
+            font-size: 36px;
+            font-weight: 700;
+        }
+
+        .product-description {
+            color: #65676B;
+            font-size: 16px;
+            line-height: 1.6;
+            padding: 20px;
+            background: #F0F2F5;
+            border-radius: 12px;
+        }
+
+        .product-details {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .detail-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background: #F0F2F5;
+            border-radius: 10px;
+        }
+
+        .detail-label {
+            font-weight: 600;
+            color: #050505;
+        }
+
+        .detail-value {
+            color: #65676B;
+        }
+
+        .stock-status {
+            display: inline-block;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .stock-status.in-stock {
+            background: #E8F5E8;
+            color: #2ECC71;
+        }
+
+        .stock-status.out-of-stock {
+            background: #FFE8E8;
+            color: #FF4757;
+        }
+
+        /* Quantity Selector */
+        .quantity-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-label {
+            font-weight: 600;
+            color: #050505;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #F0F2F5;
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        .quantity-btn {
+            background: #1877F2;
+            color: #FFFFFF;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #0E5A8A;
+            transform: scale(1.1);
+        }
+
+        .quantity-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quantity-input {
+            width: 60px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-size: 18px;
+            font-weight: 600;
+            color: #050505;
+        }
+
+        /* Action Buttons */
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .add-to-cart-btn {
+            flex: 2;
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Cairo', Arial, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .add-to-cart-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.3);
+        }
+
+        .add-to-cart-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .buy-now-btn {
+            flex: 1;
+            background: #2ECC71;
+            color: #FFFFFF;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Cairo', Arial, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .buy-now-btn:hover {
+            background: #27AE60;
+            transform: translateY(-2px);
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 100px;
+            color: #65676B;
+            font-size: 18px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #F0F2F5;
+            border-top: 4px solid #1877F2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Error State */
+        .error-state {
+            text-align: center;
+            padding: 100px;
+            color: #FF4757;
+        }
+
+        .error-state h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 16px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #FF4757 0%, #E74C3C 100%);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .product-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+                padding: 20px;
+            }
+
+            .product-title {
+                font-size: 24px;
+            }
+
+            .product-price {
+                font-size: 28px;
+            }
+
+            .main-image {
+                height: 300px;
+            }
+
+            .action-buttons {
+                flex-direction: column;
+            }
+
+            .logo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1><i class="fas fa-store"></i> الأنيس</h1>
+            </div>
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Loading State -->
+        <div class="loading" id="loadingState">
+            <div class="loading-spinner"></div>
+            <p>جاري تحميل تفاصيل المنتج...</p>
+        </div>
+
+        <!-- Error State -->
+        <div class="error-state" id="errorState" style="display: none;">
+            <h3><i class="fas fa-exclamation-triangle"></i> المنتج غير موجود</h3>
+            <p>لم يتم العثور على المنتج المطلوب</p>
+            <a href="index.html" class="back-btn" style="margin-top: 20px;"><i class="fas fa-home"></i> العودة للرئيسية</a>
+        </div>
+
+        <!-- Product Container -->
+        <div class="product-container" id="productContainer" style="display: none;">
+            <div class="product-content">
+                <!-- Product Image Section -->
+                <div class="product-image-section">
+                    <div class="main-image" id="mainImage">
+                        <i class="fas fa-box-open"></i>
+                    </div>
+                    <div class="image-thumbnails" id="imageThumbnails">
+                        <!-- Thumbnails will be added here -->
+                    </div>
+                </div>
+
+                <!-- Product Info Section -->
+                <div class="product-info-section">
+                    <h1 class="product-title" id="productTitle">اسم المنتج</h1>
+                    <div class="product-price" id="productPrice">0 دينار</div>
+                    
+                    <!-- Trader Price Section -->
+                    <div class="trader-price-section" style="background: #E7F3FF; padding: 20px; border-radius: 12px; margin: 20px 0; border: 2px solid #1877F2;">
+                        <h3 style="color: #1877F2; margin-bottom: 15px; font-size: 18px;"><i class="fas fa-hand-holding-usd"></i> تحديد سعر البيع</h3>
+                        <div style="display: flex; align-items: center; gap: 15px; margin-bottom: 15px;">
+                            <label style="color: #050505; font-weight: 600; min-width: 120px;"><i class="fas fa-tag"></i> سعر البيع:</label>
+                            <input type="number" id="traderPriceInput" min="0" step="1" 
+                                   style="flex: 1; padding: 12px; border: 2px solid #F0F2F5; border-radius: 8px; font-size: 16px; font-family: 'Cairo', Arial, sans-serif;"
+                                   placeholder="أدخل سعر البيع">
+                            <span style="color: #65676B; font-weight: 600;">دينار</span>
+                        </div>
+                        <div class="price-breakdown" id="priceBreakdown" style="display: none;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: #65676B;"><i class="fas fa-dollar-sign"></i> سعر الجملة:</span>
+                                <span id="wholesalePriceDisplay" style="color: #050505; font-weight: 600;">0 دينار</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: #65676B;"><i class="fas fa-chart-line"></i> ربح التاجر:</span>
+                                <span id="traderProfitDisplay" style="color: #2ECC71; font-weight: 600;">0 دينار</span>
+                            </div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span style="color: #65676B;"><i class="fas fa-truck"></i> تكلفة التوصيل:</span>
+                                <span style="color: #FF4757; font-weight: 600;">5,000 دينار</span>
+                            </div>
+                            <hr style="margin: 12px 0; border: 1px solid #E4E6EA;">
+                            <div style="display: flex; justify-content: space-between;">
+                                <span style="color: #050505; font-weight: 700; font-size: 18px;"><i class="fas fa-money-bill-wave"></i> السعر الإجمالي:</span>
+                                <span id="totalPriceDisplay" style="color: #1877F2; font-weight: 700; font-size: 18px;">0 دينار</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-description" id="productDescription">
+                        وصف المنتج سيظهر هنا...
+                    </div>
+
+                    <div class="product-details">
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-list-alt"></i> الفئة:</span>
+                            <span class="detail-value" id="productCategory">غير محدد</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-boxes"></i> حالة المخزون:</span>
+                            <span class="stock-status in-stock" id="stockStatus">متوفر</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-barcode"></i> كود المنتج:</span>
+                            <span class="detail-value" id="productCode">-</span>
+                        </div>
+                    </div>
+
+                    <div class="quantity-section">
+                        <span class="quantity-label"><i class="fas fa-sort-numeric-up-alt"></i> الكمية:</span>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" id="decreaseBtn"><i class="fas fa-minus"></i></button>
+                            <input type="number" class="quantity-input" id="quantityInput" value="1" min="1" max="10">
+                            <button class="quantity-btn" id="increaseBtn"><i class="fas fa-plus"></i></button>
+                        </div>
+                    </div>
+
+                    <div class="action-buttons">
+                        <button class="add-to-cart-btn" id="addToCartBtn">
+                            <i class="fas fa-cart-plus"></i> إضافة إلى السلة
+                        </button>
+                        <button class="buy-now-btn" id="buyNowBtn">
+                            <i class="fas fa-money-check-alt"></i> شراء الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCZILIIVnTNgNnEDtkEOx1QU3_Ui79KbPY",
+            authDomain: "alanis1-11962.firebaseapp.com",
+            projectId: "alanis1-11962",
+            storageBucket: "alanis1-11962.firebasestorage.app",
+            messagingSenderId: "654645666727",
+            appId: "1:654645666727:web:edbe0f3f4c60654c510c82",
+            measurementId: "G-M0S2MQG1D5"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Global variables
+        let currentProduct = null;
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+        // DOM elements
+        const loadingState = document.getElementById('loadingState');
+        const errorState = document.getElementById('errorState');
+        const productContainer = document.getElementById('productContainer');
+        const mainImage = document.getElementById('mainImage');
+        const productTitle = document.getElementById('productTitle');
+        const productPrice = document.getElementById('productPrice');
+        const productDescription = document.getElementById('productDescription');
+        const productCategory = document.getElementById('productCategory');
+        const stockStatus = document.getElementById('stockStatus');
+        const productCode = document.getElementById('productCode');
+        const quantityInput = document.getElementById('quantityInput');
+        const decreaseBtn = document.getElementById('decreaseBtn');
+        const increaseBtn = document.getElementById('increaseBtn');
+        const addToCartBtn = document.getElementById('addToCartBtn');
+        const buyNowBtn = document.getElementById('buyNowBtn');
+        const notification = document.getElementById('notification');
+
+        // Get product ID from URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const productId = urlParams.get('id');
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Load product data
+        async function loadProduct() {
+            if (!productId) {
+                showError();
+                return;
+            }
+
+            try {
+                loadingState.style.display = 'block';
+                productContainer.style.display = 'none';
+                errorState.style.display = 'none';
+
+                // Try to get from Firebase first
+                const docRef = doc(db, 'products', productId);
+                const docSnap = await getDoc(docRef);
+
+                if (docSnap.exists()) {
+                    currentProduct = { id: docSnap.id, ...docSnap.data() };
+                } else {
+                    // Use sample data if not found in Firebase
+                    const sampleProducts = {
+                        'sample1': {
+                            id: 'sample1',
+                            name: 'هاتف ذكي عالي الجودة',
+                            price: 250,
+                            description: 'هاتف ذكي بمواصفات عالية وتصميم أنيق. يتميز بشاشة عالية الدقة، كاميرا متطورة، ومعالج سريع. مثالي للاستخدام اليومي والعمل.',
+                            image: null,
+                            category: 'إلكترونيات',
+                            inStock: true,
+                            code: 'PHONE001'
+                        },
+                        'sample2': {
+                            id: 'sample2',
+                            name: 'ساعة ذكية رياضية',
+                            price: 120,
+                            description: 'ساعة ذكية مقاومة للماء مع مراقب معدل ضربات القلب. تتضمن العديد من الميزات الرياضية ومراقبة الصحة.',
+                            image: null,
+                            category: 'إكسسوارات',
+                            inStock: true,
+                            code: 'WATCH001'
+                        },
+                        'sample3': {
+                            id: 'sample3',
+                            name: 'سماعات لاسلكية',
+                            price: 80,
+                            description: 'سماعات بلوتوث عالية الجودة مع إلغاء الضوضاء. توفر صوتاً نقياً وراحة في الاستخدام لساعات طويلة.',
+                            image: null,
+                            category: 'إلكترونيات',
+                            inStock: true,
+                            code: 'HEADPHONE001'
+                        }
+                    };
+
+                    currentProduct = sampleProducts[productId];
+                }
+
+                if (!currentProduct) {
+                    showError();
+                    return;
+                }
+
+                displayProduct();
+
+            } catch (error) {
+                console.error('Error loading product:', error);
+                showError();
+            } finally {
+                loadingState.style.display = 'none';
+            }
+        }
+
+        // Display product
+        function displayProduct() {
+            productContainer.style.display = 'block';
+            
+            // Update product info
+            productTitle.textContent = currentProduct.name;
+            productPrice.textContent = `${currentProduct.price} دينار`;
+            productDescription.textContent = currentProduct.description || 'وصف المنتج غير متوفر';
+            productCategory.textContent = currentProduct.category || 'غير محدد';
+            productCode.textContent = currentProduct.code || currentProduct.id;
+
+            // Update stock status
+            if (currentProduct.inStock) {
+                stockStatus.textContent = 'متوفر';
+                stockStatus.className = 'stock-status in-stock';
+                addToCartBtn.disabled = false;
+                buyNowBtn.disabled = false;
+            } else {
+                stockStatus.textContent = 'غير متوفر';
+                stockStatus.className = 'stock-status out-of-stock';
+                addToCartBtn.disabled = true;
+                buyNowBtn.disabled = true;
+            }
+
+            // Update image
+            if (currentProduct.image) {
+                mainImage.innerHTML = `<img src="${currentProduct.image}" alt="${currentProduct.name}">`;
+            } else {
+                mainImage.innerHTML = '📦';
+            }
+
+            // Initialize trader price functionality
+            initializeTraderPricing();
+        }
+
+        // Initialize trader pricing functionality
+        function initializeTraderPricing() {
+            const traderPriceInput = document.getElementById('traderPriceInput');
+            const priceBreakdown = document.getElementById('priceBreakdown');
+            const wholesalePriceDisplay = document.getElementById('wholesalePriceDisplay');
+            const traderProfitDisplay = document.getElementById('traderProfitDisplay');
+            const totalPriceDisplay = document.getElementById('totalPriceDisplay');
+
+            // Get wholesale price (use existing price field or wholesalePrice if available)
+            const wholesalePrice = currentProduct.wholesalePrice || currentProduct.price || 0;
+            const deliveryFee = 5000; // Fixed delivery fee
+            const minimumProfit = 500; // Minimum profit required
+
+            // Update wholesale price display
+            wholesalePriceDisplay.textContent = `${wholesalePrice.toLocaleString()} دينار`;
+
+            // Handle trader price input changes
+            traderPriceInput.addEventListener('input', () => {
+                const traderPrice = parseFloat(traderPriceInput.value) || 0;
+                
+                if (traderPrice > 0) {
+                    // Calculate profit
+                    const profit = traderPrice - wholesalePrice;
+                    const totalPrice = traderPrice + deliveryFee;
+
+                    // Check minimum profit requirement
+                    if (profit < minimumProfit) {
+                        traderProfitDisplay.textContent = `${profit.toLocaleString()} دينار (أقل من الحد الأدنى!)`;
+                        traderProfitDisplay.style.color = '#FF4757';
+                        
+                        // Show warning message
+                        showNotification(`الحد الأدنى للربح هو ${minimumProfit.toLocaleString()} دينار`, 'error');
+                        
+                        // Disable add to cart functionality
+                        currentProduct.traderPrice = 0;
+                        currentProduct.totalPrice = 0;
+                        currentProduct.profit = 0;
+                    } else {
+                        // Valid profit
+                        traderProfitDisplay.textContent = `${profit.toLocaleString()} دينار`;
+                        traderProfitDisplay.style.color = '#2ECC71';
+                        
+                        // Update current product price for cart operations
+                        currentProduct.traderPrice = traderPrice;
+                        currentProduct.totalPrice = totalPrice;
+                        currentProduct.profit = profit;
+                    }
+
+                    totalPriceDisplay.textContent = `${totalPrice.toLocaleString()} دينار`;
+
+                    // Show breakdown
+                    priceBreakdown.style.display = 'block';
+                } else {
+                    // Hide breakdown if no price entered
+                    priceBreakdown.style.display = 'none';
+                    currentProduct.traderPrice = 0;
+                    currentProduct.totalPrice = 0;
+                    currentProduct.profit = 0;
+                }
+            });
+
+            // Set minimum trader price to wholesale price + minimum profit
+            const minTraderPrice = wholesalePrice + minimumProfit;
+            traderPriceInput.min = minTraderPrice;
+            traderPriceInput.placeholder = `الحد الأدنى: ${minTraderPrice.toLocaleString()} دينار (ربح ${minimumProfit.toLocaleString()} دينار)`;
+        }
+
+        // Show error
+        function showError() {
+            loadingState.style.display = 'none';
+            productContainer.style.display = 'none';
+            errorState.style.display = 'block';
+        }
+
+        // Quantity controls
+        decreaseBtn.addEventListener('click', () => {
+            const currentValue = parseInt(quantityInput.value);
+            if (currentValue > 1) {
+                quantityInput.value = currentValue - 1;
+            }
+        });
+
+        increaseBtn.addEventListener('click', () => {
+            const currentValue = parseInt(quantityInput.value);
+            if (currentValue < 10) {
+                quantityInput.value = currentValue + 1;
+            }
+        });
+
+        quantityInput.addEventListener('change', () => {
+            const value = parseInt(quantityInput.value);
+            if (value < 1) quantityInput.value = 1;
+            if (value > 10) quantityInput.value = 10;
+        });
+
+        // Add to cart
+        addToCartBtn.addEventListener('click', () => {
+            if (!currentProduct) return;
+
+            // Check if trader price is set and meets minimum profit requirement
+            if (!currentProduct.traderPrice || currentProduct.traderPrice <= 0) {
+                showNotification('يرجى تحديد سعر البيع أولاً', 'error');
+                return;
+            }
+
+            // Check minimum profit requirement
+            const wholesalePrice = currentProduct.wholesalePrice || currentProduct.price || 0;
+            const profit = currentProduct.traderPrice - wholesalePrice;
+            const minimumProfit = 500;
+
+            if (profit < minimumProfit) {
+                showNotification(`الحد الأدنى للربح هو ${minimumProfit.toLocaleString()} دينار. ربحك الحالي: ${profit.toLocaleString()} دينار`, 'error');
+                return;
+            }
+
+            const quantity = parseInt(quantityInput.value);
+            const existingItem = cart.find(item => item.id === currentProduct.id);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+                existingItem.traderPrice = currentProduct.traderPrice;
+                existingItem.totalPrice = currentProduct.totalPrice;
+                existingItem.profit = currentProduct.profit;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    wholesalePrice: currentProduct.wholesalePrice || currentProduct.price,
+                    traderPrice: currentProduct.traderPrice,
+                    totalPrice: currentProduct.totalPrice,
+                    profit: currentProduct.profit,
+                    image: currentProduct.image,
+                    quantity: quantity,
+                    deliveryFee: 5000
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            showNotification(`تم إضافة ${quantity} من ${currentProduct.name} إلى السلة`, 'success');
+        });
+
+        // Buy now
+        buyNowBtn.addEventListener('click', () => {
+            if (!currentProduct) return;
+
+            // Check if trader price is set and meets minimum profit requirement
+            if (!currentProduct.traderPrice || currentProduct.traderPrice <= 0) {
+                showNotification('يرجى تحديد سعر البيع أولاً', 'error');
+                return;
+            }
+
+            // Check minimum profit requirement
+            const wholesalePrice = currentProduct.wholesalePrice || currentProduct.price || 0;
+            const profit = currentProduct.traderPrice - wholesalePrice;
+            const minimumProfit = 500;
+
+            if (profit < minimumProfit) {
+                showNotification(`الحد الأدنى للربح هو ${minimumProfit.toLocaleString()} دينار. ربحك الحالي: ${profit.toLocaleString()} دينار`, 'error');
+                return;
+            }
+
+            const quantity = parseInt(quantityInput.value);
+            const existingItem = cart.find(item => item.id === currentProduct.id);
+            
+            if (existingItem) {
+                existingItem.quantity += quantity;
+                existingItem.traderPrice = currentProduct.traderPrice;
+                existingItem.totalPrice = currentProduct.totalPrice;
+                existingItem.profit = currentProduct.profit;
+            } else {
+                cart.push({
+                    id: currentProduct.id,
+                    name: currentProduct.name,
+                    wholesalePrice: currentProduct.wholesalePrice || currentProduct.price,
+                    traderPrice: currentProduct.traderPrice,
+                    totalPrice: currentProduct.totalPrice,
+                    profit: currentProduct.profit,
+                    image: currentProduct.image,
+                    quantity: quantity,
+                    deliveryFee: 5000
+                });
+            }
+            
+            localStorage.setItem('cart', JSON.stringify(cart));
+            showNotification('تم إضافة المنتج إلى السلة', 'success');
+            
+            // Redirect to cart after 1 second
+            setTimeout(() => {
+                window.location.href = 'cart.html';
+            }, 1000);
+        });
+
+        // Check authentication state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loadProduct();
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Initialize page
+        window.addEventListener('load', () => {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>السلة - الأنيس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: #F0F2F5;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            color: #FFFFFF;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.2);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', Arial, sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .page-title {
+            color: #050505;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .cart-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        /* Cart Items */
+        .cart-items {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cart-items-title {
+            color: #050505;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F0F2F5;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 20px 0;
+            border-bottom: 1px solid #F0F2F5;
+            transition: all 0.3s ease;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item:hover {
+            background: #F8F9FA;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 0 -20px;
+        }
+
+        .item-image {
+            width: 80px;
+            height: 80px;
+            background: #F0F2F5;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: #65676B;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .item-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .item-info {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .item-name {
+            color: #050505;
+            font-size: 18px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        .item-price {
+            color: #1877F2;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .item-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #F0F2F5;
+            border-radius: 10px;
+            padding: 5px;
+        }
+
+        .quantity-btn {
+            background: #1877F2;
+            color: #FFFFFF;
+            border: none;
+            width: 35px;
+            height: 35px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .quantity-btn:hover {
+            background: #0E5A8A;
+            transform: scale(1.1);
+        }
+
+        .quantity-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .quantity-display {
+            width: 50px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #050505;
+        }
+
+        .remove-btn {
+            background: #FF4757;
+            color: #FFFFFF;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', Arial, sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .remove-btn:hover {
+            background: #E74C3C;
+            transform: scale(1.05);
+        }
+
+        /* Cart Summary */
+        .cart-summary {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 30px;
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+
+        .summary-title {
+            color: #050505;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F0F2F5;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .summary-label {
+            color: #65676B;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            color: #050505;
+            font-weight: 600;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #F0F2F5;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .total-label {
+            color: #050505;
+        }
+
+        .total-value {
+            color: #1877F2;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Cairo', Arial, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+        }
+
+        .checkout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.3);
+        }
+
+        .checkout-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .continue-shopping-btn {
+            width: 100%;
+            background: #E7F3FF;
+            color: #1877F2;
+            border: 2px solid #1877F2;
+            padding: 15px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Cairo', Arial, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+            text-decoration: none;
+            display: block;
+            text-align: center;
+        }
+
+        .continue-shopping-btn:hover {
+            background: #1877F2;
+            color: #FFFFFF;
+        }
+
+        /* Empty Cart */
+        .empty-cart {
+            text-align: center;
+            padding: 100px 20px;
+            background: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            grid-column: 1 / -1;
+        }
+
+        .empty-cart-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-cart h3 {
+            color: #050505;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .empty-cart p {
+            color: #65676B;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .shop-now-btn {
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            font-family: 'Cairo', Arial, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .shop-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.3);
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 16px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #FF4757 0%, #E74C3C 100%);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .cart-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .cart-items,
+            .cart-summary {
+                padding: 20px;
+            }
+
+            .cart-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .item-controls {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .logo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1><i class="fas fa-store"></i> الأنيس</h1>
+            </div>
+            <a href="index.html" class="back-btn"><i class="fas fa-arrow-left"></i> العودة للرئيسية</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <h1 class="page-title"><i class="fas fa-shopping-cart"></i> سلة التسوق</h1>
+
+        <div class="cart-container" id="cartContainer">
+            <!-- Cart Items -->
+            <div class="cart-items" id="cartItems">
+                <h2 class="cart-items-title">المنتجات المضافة</h2>
+                <div id="cartItemsList">
+                    <!-- Cart items will be added here -->
+                </div>
+            </div>
+
+            <!-- Cart Summary -->
+            <div class="cart-summary" id="cartSummary">
+                <h2 class="summary-title"><i class="fas fa-file-invoice-dollar"></i> ملخص الطلب</h2>
+                
+                <div class="summary-row">
+                    <span class="summary-label"><i class="fas fa-boxes"></i> عدد المنتجات:</span>
+                    <span class="summary-value" id="totalItems">0</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label"><i class="fas fa-dollar-sign"></i> إجمالي سعر الجملة:</span>
+                    <span class="summary-value" id="wholesaleTotal">0 دينار</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label"><i class="fas fa-chart-line"></i> إجمالي أرباح التاجر:</span>
+                    <span class="summary-value" id="profitTotal" style="color: #2ECC71; font-weight: 700;">0 دينار</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label"><i class="fas fa-truck"></i> رسوم التوصيل:</span>
+                    <span class="summary-value" id="shipping">0 دينار</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span class="total-label"><i class="fas fa-money-bill-wave"></i> المجموع الكلي:</span>
+                    <span class="total-value" id="total">0 دينار</span>
+                </div>
+
+                <button class="checkout-btn" id="checkoutBtn">
+                    <i class="fas fa-cash-register"></i> إتمام الطلب
+                </button>
+                
+                <a href="index.html" class="continue-shopping-btn">
+                    <i class="fas fa-shopping-bag"></i> متابعة التسوق
+                </a>
+            </div>
+        </div>
+
+        <!-- Empty Cart -->
+        <div class="empty-cart" id="emptyCart" style="display: none;">
+            <div class="empty-cart-icon"><i class="fas fa-shopping-basket"></i></div>
+            <h3>السلة فارغة</h3>
+            <p>لم تقم بإضافة أي منتجات إلى السلة بعد</p>
+            <a href="index.html" class="shop-now-btn"><i class="fas fa-cart-plus"></i> تسوق الآن</a>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCZILIIVnTNgNnEDtkEOx1QU3_Ui79KbPY",
+            authDomain: "alanis1-11962.firebaseapp.com",
+            projectId: "alanis1-11962",
+            storageBucket: "alanis1-11962.firebasestorage.app",
+            messagingSenderId: "654645666727",
+            appId: "1:654645666727:web:edbe0f3f4c60654c510c82",
+            measurementId: "G-M0S2MQG1D5"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+
+        // Global variables
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const shippingCost = 5;
+
+        // DOM elements
+        const cartContainer = document.getElementById('cartContainer');
+        const emptyCart = document.getElementById('emptyCart');
+        const cartItemsList = document.getElementById('cartItemsList');
+        const totalItems = document.getElementById('totalItems');
+        const subtotal = document.getElementById('subtotal');
+        const total = document.getElementById('total');
+        const checkoutBtn = document.getElementById('checkoutBtn');
+        const notification = document.getElementById('notification');
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Update cart in localStorage
+        function updateCartStorage() {
+            localStorage.setItem('cart', JSON.stringify(cart));
+        }
+
+        // Update quantity
+        function updateQuantity(productId, newQuantity) {
+            const item = cart.find(item => item.id === productId);
+            if (item) {
+                if (newQuantity <= 0) {
+                    removeFromCart(productId);
+                } else {
+                    item.quantity = newQuantity;
+                    updateCartStorage();
+                    displayCart();
+                    showNotification('تم تحديث الكمية', 'success');
+                }
+            }
+        }
+
+        // Remove from cart
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            updateCartStorage();
+            displayCart();
+            showNotification('تم حذف المنتج من السلة', 'success');
+        }
+
+        // Create cart item element
+        function createCartItem(item) {
+            const cartItem = document.createElement('div');
+            cartItem.className = 'cart-item';
+            
+            // Handle different price structures (old and new)
+            const wholesalePrice = item.wholesalePrice || item.price || 0;
+            const traderPrice = item.traderPrice || item.price || 0;
+            const totalPrice = item.totalPrice || (traderPrice + (item.deliveryFee || 5000));
+            const profit = item.profit || (traderPrice - wholesalePrice);
+            
+            cartItem.innerHTML = `
+                <div class="item-image">
+                    ${item.image ? `<img src="${item.image}" alt="${item.name}">` : '📦'}
+                </div>
+                <div class="item-info">
+                    <h3 class="item-name">${item.name}</h3>
+                    <div class="item-price-details">
+                        <div style="color: #65676B; font-size: 14px;">سعر الجملة: ${wholesalePrice.toLocaleString()} دينار</div>
+                        <div style="color: #1877F2; font-weight: 600;">سعر البيع: ${traderPrice.toLocaleString()} دينار</div>
+                        <div style="color: #2ECC71; font-size: 14px;">الربح: ${profit.toLocaleString()} دينار</div>
+                        <div style="color: #FF4757; font-size: 14px;">+ توصيل: ${(item.deliveryFee || 5000).toLocaleString()} دينار</div>
+                        <div style="color: #050505; font-weight: 700; margin-top: 5px;">الإجمالي: ${totalPrice.toLocaleString()} دينار للقطعة</div>
+                    </div>
+                </div>
+                <div class="item-controls">
+                    <div class="quantity-controls">
+                        <button class="quantity-btn" onclick="updateQuantity('${item.id}', ${item.quantity - 1})">-</button>
+                        <span class="quantity-display">${item.quantity}</span>
+                        <button class="quantity-btn" onclick="updateQuantity('${item.id}', ${item.quantity + 1})">+</button>
+                    </div>
+                    <button class="remove-btn" onclick="removeFromCart('${item.id}')">
+                        حذف
+                    </button>
+                </div>
+            `;
+            return cartItem;
+        }
+
+        // Calculate totals
+        function calculateTotals() {
+            const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+            
+            let wholesaleTotalAmount = 0;
+            let profitTotalAmount = 0;
+            let deliveryTotalAmount = 0;
+            let grandTotal = 0;
+
+            cart.forEach(item => {
+                const quantity = item.quantity;
+                const wholesalePrice = item.wholesalePrice || item.price || 0;
+                const traderPrice = item.traderPrice || item.price || 0;
+                const profit = item.profit || (traderPrice - wholesalePrice);
+                const deliveryFee = item.deliveryFee || 5000;
+                const totalPrice = item.totalPrice || (traderPrice + deliveryFee);
+
+                wholesaleTotalAmount += wholesalePrice * quantity;
+                profitTotalAmount += profit * quantity;
+                deliveryTotalAmount += deliveryFee * quantity;
+                grandTotal += totalPrice * quantity;
+            });
+
+            return {
+                itemCount,
+                wholesaleTotalAmount,
+                profitTotalAmount,
+                deliveryTotalAmount,
+                grandTotal
+            };
+        }
+
+        // Display cart
+        function displayCart() {
+            if (cart.length === 0) {
+                cartContainer.style.display = 'none';
+                emptyCart.style.display = 'block';
+                return;
+            }
+
+            cartContainer.style.display = 'grid';
+            emptyCart.style.display = 'none';
+
+            // Clear cart items list
+            cartItemsList.innerHTML = '';
+
+            // Add cart items
+            cart.forEach(item => {
+                const cartItem = createCartItem(item);
+                cartItemsList.appendChild(cartItem);
+            });
+
+            // Update totals
+            const { itemCount, wholesaleTotalAmount, profitTotalAmount, deliveryTotalAmount, grandTotal } = calculateTotals();
+            
+            totalItems.textContent = itemCount;
+            document.getElementById('wholesaleTotal').textContent = `${wholesaleTotalAmount.toLocaleString()} دينار`;
+            document.getElementById('profitTotal').textContent = `${profitTotalAmount.toLocaleString()} دينار`;
+            document.getElementById('shipping').textContent = `${deliveryTotalAmount.toLocaleString()} دينار`;
+            total.textContent = `${grandTotal.toLocaleString()} دينار`;
+
+            // Enable/disable checkout button
+            checkoutBtn.disabled = itemCount === 0;
+        }
+
+        // Make functions globally accessible
+        window.updateQuantity = updateQuantity;
+        window.removeFromCart = removeFromCart;
+
+        // Checkout functionality
+        checkoutBtn.addEventListener('click', () => {
+            if (cart.length === 0) {
+                showNotification('السلة فارغة', 'error');
+                return;
+            }
+
+            showNotification('جاري التوجه لصفحة الدفع...', 'success');
+            setTimeout(() => {
+                window.location.href = 'checkout.html';
+            }, 1000);
+        });
+
+        // Check authentication state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                displayCart();
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Initialize page
+        window.addEventListener('load', () => {
+            const currentUser = localStorage.getItem('currentUser');
+            if (!currentUser) {
+                window.location.href = 'login.html';
+            } else {
+                displayCart();
+            }
+        });
+    </script>
+</body>
+</html>
+

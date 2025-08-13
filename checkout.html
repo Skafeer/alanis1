@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إتمام الطلب - الأنيس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: #F0F2F5;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            color: #FFFFFF;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.2);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: #FFFFFF;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-family: 'Cairo', Arial, sans-serif;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .page-title {
+            color: #050505;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .checkout-container {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 30px;
+        }
+
+        /* Checkout Form */
+        .checkout-form {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section {
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            color: #050505;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #F0F2F5;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #050505;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #F0F2F5;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Cairo', Arial, sans-serif;
+            transition: all 0.3s ease;
+            background: #FFFFFF;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #1877F2;
+            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group .help-text {
+            font-size: 14px;
+            color: #65676B;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            color: #FF4757;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .form-group input.error,
+        .form-group textarea.error,
+        .form-group select.error {
+            border-color: #FF4757;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+            position: sticky;
+            top: 30px;
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+
+        .summary-title {
+            color: #050505;
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #F0F2F5;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #F0F2F5;
+        }
+
+        .order-item:last-child {
+            border-bottom: none;
+        }
+
+        .item-details {
+            flex: 1;
+        }
+
+        .item-name {
+            color: #050505;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .item-quantity {
+            color: #65676B;
+            font-size: 14px;
+        }
+
+        .item-total {
+            color: #1877F2;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+
+        .summary-label {
+            color: #65676B;
+            font-weight: 500;
+        }
+
+        .summary-value {
+            color: #050505;
+            font-weight: 600;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid #F0F2F5;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .total-label {
+            color: #050505;
+        }
+
+        .total-value {
+            color: #1877F2;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Cairo', Arial, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(46, 204, 113, 0.3);
+        }
+
+        .submit-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #FFFFFF;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 16px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #FF4757 0%, #E74C3C 100%);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .checkout-container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .checkout-form,
+            .order-summary {
+                padding: 20px;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .page-title {
+                font-size: 24px;
+            }
+
+            .logo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1><i class="fas fa-store"></i> الأنيس</h1>
+            </div>
+            <a href="cart.html" class="back-btn"><i class="fas fa-arrow-left"></i> العودة للسلة</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <h1 class="page-title"><i class="fas fa-clipboard-check"></i> إتمام الطلب</h1>
+
+        <div class="checkout-container">
+            <!-- Checkout Form -->
+            <div class="checkout-form">
+                <form id="checkoutForm">
+                    <!-- Customer Information -->
+                    <div class="form-section">
+                        <h2 class="section-title"><i class="fas fa-user"></i> معلومات العميل</h2>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="customerName"><i class="fas fa-signature"></i> اسم العميل</label>
+                                <input type="text" id="customerName" name="customerName" required>
+                                <div class="error-message" id="customerNameError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="customerPhone"><i class="fas fa-phone"></i> رقم هاتف العميل</label>
+                                <input type="tel" id="customerPhone" name="customerPhone" placeholder="07XXXXXXXXX" required>
+                                <div class="help-text">رقم هاتف العميل النهائي</div>
+                                <div class="error-message" id="customerPhoneError"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Delivery Information -->
+                    <div class="form-section">
+                        <h2 class="section-title"><i class="fas fa-truck"></i> معلومات التوصيل</h2>
+                        
+                        <div class="form-group">
+                            <label for="deliveryAddress"><i class="fas fa-map-marker-alt"></i> عنوان التوصيل</label>
+                            <textarea id="deliveryAddress" name="deliveryAddress" placeholder="العنوان التفصيلي للتوصيل" required></textarea>
+                            <div class="help-text">يرجى كتابة العنوان بالتفصيل</div>
+                            <div class="error-message" id="deliveryAddressError"></div>
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="city"><i class="fas fa-city"></i> المحافظة</label>
+                                <select id="city" name="city" required>
+                                    <option value="">اختر المحافظة</option>
+                                    <option value="baghdad">بغداد</option>
+                                    <option value="basra">البصرة</option>
+                                    <option value="mosul">الموصل</option>
+                                    <option value="erbil">أربيل</option>
+                                    <option value="najaf">النجف</option>
+                                    <option value="karbala">كربلاء</option>
+                                    <option value="hillah">الحلة</option>
+                                    <option value="ramadi">الرمادي</option>
+                                    <option value="tikrit">تكريت</option>
+                                    <option value="kirkuk">كركوك</option>
+                                    <option value="duhok">دهوك</option>
+                                    <option value="sulaymaniyah">السليمانية</option>
+                                    <option value="kut">الكوت</option>
+                                    <option value="amarah">العمارة</option>
+                                    <option value="nasiriyah">الناصرية</option>
+                                    <option value="diwaniyah">الديوانية</option>
+                                    <option value="samawah">السماوة</option>
+                                    <option value="fallujah">الفلوجة</option>
+                                </select>
+                                <div class="error-message" id="cityError"></div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="deliveryTime"><i class="fas fa-clock"></i> وقت التوصيل المفضل</label>
+                                <select id="deliveryTime" name="deliveryTime" required>
+                                    <option value="">اختر الوقت</option>
+                                    <option value="morning">صباحاً (9 ص - 12 ظ)</option>
+                                    <option value="afternoon">بعد الظهر (12 ظ - 4 م)</option>
+                                    <option value="evening">مساءً (4 م - 8 م)</option>
+                                    <option value="anytime">أي وقت</option>
+                                </select>
+                                <div class="error-message" id="deliveryTimeError"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Additional Notes -->
+                    <div class="form-section">
+                        <h2 class="section-title"><i class="fas fa-sticky-note"></i> ملاحظات إضافية</h2>
+                        
+                        <div class="form-group">
+                            <label for="notes"><i class="fas fa-comment-dots"></i> ملاحظات خاصة</label>
+                            <textarea id="notes" name="notes" placeholder="أي ملاحظات أو طلبات خاصة (اختياري)"></textarea>
+                            <div class="help-text">ملاحظات للعميل أو لفريق التوصيل</div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submitBtn">
+                        <i class="fas fa-check-circle"></i> تأكيد الطلب
+                        <div class="loading-spinner" id="loadingSpinner"></div>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Order Summary -->
+            <div class="order-summary">
+                <h2 class="summary-title"><i class="fas fa-file-invoice"></i> ملخص الطلب</h2>
+                
+                <div id="orderItems">
+                    <!-- Order items will be added here -->
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label"><i class="fas fa-dollar-sign"></i> إجمالي سعر الجملة:</span>
+                    <span class="summary-value" id="wholesaleTotal">0 دينار</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label"><i class="fas fa-chart-line"></i> إجمالي أرباح التاجر:</span>
+                    <span class="summary-value" id="profitTotal" style="color: #2ECC71; font-weight: 700;">0 دينار</span>
+                </div>
+                
+                <div class="summary-row">
+                    <span class="summary-label"><i class="fas fa-truck"></i> رسوم التوصيل:</span>
+                    <span class="summary-value" id="shipping">0 دينار</span>
+                </div>
+                
+                <div class="summary-total">
+                    <span class="total-label"><i class="fas fa-money-bill-wave"></i> المجموع الكلي:</span>
+                    <span class="total-value" id="total">0 دينار</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, doc, updateDoc, arrayUnion, getDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCZILIIVnTNgNnEDtkEOx1QU3_Ui79KbPY",
+            authDomain: "alanis1-11962.firebaseapp.com",
+            projectId: "alanis1-11962",
+            storageBucket: "alanis1-11962.firebasestorage.app",
+            messagingSenderId: "654645666727",
+            appId: "1:654645666727:web:edbe0f3f4c60654c510c82",
+            measurementId: "G-M0S2MQG1D5"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Global variables
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        const shippingCost = 5;
+
+        // DOM elements
+        const checkoutForm = document.getElementById('checkoutForm');
+        const submitBtn = document.getElementById('submitBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const orderItems = document.getElementById('orderItems');
+        const subtotal = document.getElementById('subtotal');
+        const total = document.getElementById('total');
+        const notification = document.getElementById('notification');
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Clear error
+        function clearError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            field.classList.remove('error');
+            errorDiv.style.display = 'none';
+        }
+
+        // Show error
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            field.classList.add('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        // Validate phone number
+        function validatePhone(phone) {
+            const phoneRegex = /^07\d{9}$/;
+            return phoneRegex.test(phone);
+        }
+
+        // Validate form
+        function validateForm() {
+            let isValid = true;
+
+            // Clear all errors first
+            ['customerName', 'customerPhone', 'deliveryAddress', 'city', 'deliveryTime'].forEach(clearError);
+
+            // Customer name validation
+            const customerName = document.getElementById('customerName').value.trim();
+            if (!customerName) {
+                showError('customerName', 'اسم العميل مطلوب');
+                isValid = false;
+            } else if (customerName.length < 3) {
+                showError('customerName', 'اسم العميل يجب أن يكون 3 أحرف على الأقل');
+                isValid = false;
+            }
+
+            // Customer phone validation
+            const customerPhone = document.getElementById('customerPhone').value.trim();
+            if (!customerPhone) {
+                showError('customerPhone', 'رقم هاتف العميل مطلوب');
+                isValid = false;
+            } else if (!validatePhone(customerPhone)) {
+                showError('customerPhone', 'رقم الهاتف يجب أن يكون 11 رقم ويبدأ بـ 07');
+                isValid = false;
+            }
+
+            // Delivery address validation
+            const deliveryAddress = document.getElementById('deliveryAddress').value.trim();
+            if (!deliveryAddress) {
+                showError('deliveryAddress', 'عنوان التوصيل مطلوب');
+                isValid = false;
+            } else if (deliveryAddress.length < 10) {
+                showError('deliveryAddress', 'عنوان التوصيل يجب أن يكون مفصلاً أكثر');
+                isValid = false;
+            }
+
+            // City validation
+            const city = document.getElementById('city').value;
+            if (!city) {
+                showError('city', 'المحافظة مطلوبة');
+                isValid = false;
+            }
+
+            // Delivery time validation
+            const deliveryTime = document.getElementById('deliveryTime').value;
+            if (!deliveryTime) {
+                showError('deliveryTime', 'وقت التوصيل مطلوب');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Generate order ID
+        function generateOrderID() {
+            const timestamp = Date.now().toString().slice(-6);
+            const random = Math.floor(Math.random() * 1000).toString().padStart(3, '0');
+            return `ORD-${timestamp}${random}`;
+        }
+
+        // Display order summary
+        function displayOrderSummary() {
+            if (cart.length === 0) {
+                window.location.href = 'cart.html';
+                return;
+            }
+
+            // Clear order items
+            orderItems.innerHTML = '';
+
+            // Add order items with detailed pricing
+            cart.forEach(item => {
+                const orderItem = document.createElement('div');
+                orderItem.className = 'order-item';
+                
+                // Handle different price structures (old and new)
+                const wholesalePrice = item.wholesalePrice || item.price || 0;
+                const traderPrice = item.traderPrice || item.price || 0;
+                const totalPrice = item.totalPrice || (traderPrice + (item.deliveryFee || 5000));
+                const profit = item.profit || (traderPrice - wholesalePrice);
+                
+                orderItem.innerHTML = `
+                    <div class="item-details">
+                        <div class="item-name">${item.name}</div>
+                        <div class="item-quantity">الكمية: ${item.quantity}</div>
+                        <div class="item-pricing" style="font-size: 12px; color: #65676B; margin-top: 5px;">
+                            <div>سعر الجملة: ${wholesalePrice.toLocaleString()} × ${item.quantity} = ${(wholesalePrice * item.quantity).toLocaleString()} دينار</div>
+                            <div>ربح التاجر: ${profit.toLocaleString()} × ${item.quantity} = ${(profit * item.quantity).toLocaleString()} دينار</div>
+                            <div>التوصيل: ${(item.deliveryFee || 5000).toLocaleString()} × ${item.quantity} = ${((item.deliveryFee || 5000) * item.quantity).toLocaleString()} دينار</div>
+                        </div>
+                    </div>
+                    <div class="item-total">${(totalPrice * item.quantity).toLocaleString()} دينار</div>
+                `;
+                orderItems.appendChild(orderItem);
+            });
+
+            // Calculate detailed totals
+            let wholesaleTotalAmount = 0;
+            let profitTotalAmount = 0;
+            let deliveryTotalAmount = 0;
+            let grandTotal = 0;
+
+            cart.forEach(item => {
+                const quantity = item.quantity;
+                const wholesalePrice = item.wholesalePrice || item.price || 0;
+                const traderPrice = item.traderPrice || item.price || 0;
+                const profit = item.profit || (traderPrice - wholesalePrice);
+                const deliveryFee = item.deliveryFee || 5000;
+                const totalPrice = item.totalPrice || (traderPrice + deliveryFee);
+
+                wholesaleTotalAmount += wholesalePrice * quantity;
+                profitTotalAmount += profit * quantity;
+                deliveryTotalAmount += deliveryFee * quantity;
+                grandTotal += totalPrice * quantity;
+            });
+
+            // Update displays
+            document.getElementById('wholesaleTotal').textContent = `${wholesaleTotalAmount.toLocaleString()} دينار`;
+            document.getElementById('profitTotal').textContent = `${profitTotalAmount.toLocaleString()} دينار`;
+            document.getElementById('shipping').textContent = `${deliveryTotalAmount.toLocaleString()} دينار`;
+            total.textContent = `${grandTotal.toLocaleString()} دينار`;
+        }
+
+        // Handle form submission
+        checkoutForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            if (cart.length === 0) {
+                showNotification('السلة فارغة', 'error');
+                return;
+            }
+
+            // Show loading
+            submitBtn.disabled = true;
+            loadingSpinner.style.display = 'inline-block';
+
+            try {
+                const formData = new FormData(checkoutForm);
+                const orderID = generateOrderID();
+                
+                // Calculate detailed totals
+                let wholesaleTotalAmount = 0;
+                let profitTotalAmount = 0;
+                let deliveryTotalAmount = 0;
+                let grandTotal = 0;
+
+                cart.forEach(item => {
+                    const quantity = item.quantity;
+                    const wholesalePrice = item.wholesalePrice || item.price || 0;
+                    const traderPrice = item.traderPrice || item.price || 0;
+                    const profit = item.profit || (traderPrice - wholesalePrice);
+                    const deliveryFee = item.deliveryFee || 5000;
+                    const totalPrice = item.totalPrice || (traderPrice + deliveryFee);
+
+                    wholesaleTotalAmount += wholesalePrice * quantity;
+                    profitTotalAmount += profit * quantity;
+                    deliveryTotalAmount += deliveryFee * quantity;
+                    grandTotal += totalPrice * quantity;
+                });
+
+                // Create order object with detailed pricing
+                const orderData = {
+                    orderID: orderID,
+                    traderID: currentUser.traderID,
+                    traderUID: currentUser.uid,
+                    storeName: currentUser.storeName,
+                    traderPhone: currentUser.phone1,
+                    customerName: formData.get('customerName'),
+                    customerPhone: formData.get('customerPhone'),
+                    deliveryAddress: formData.get('deliveryAddress'),
+                    city: formData.get('city'),
+                    deliveryTime: formData.get('deliveryTime'),
+                    notes: formData.get('notes') || '',
+                    items: cart,
+                    wholesaleTotal: wholesaleTotalAmount,
+                    profitTotal: profitTotalAmount,
+                    deliveryTotal: deliveryTotalAmount,
+                    total: grandTotal,
+                    status: 'pending',
+                    createdAt: new Date(),
+                    updatedAt: new Date()
+                };
+
+                // Save order to Firebase
+                const docRef = await addDoc(collection(db, 'orders'), orderData);
+
+                // Update trader's orders array and total earnings
+                const traderRef = doc(db, 'traders', currentUser.uid);
+                const traderDoc = await getDoc(traderRef);
+                
+                let currentEarnings = 0;
+                if (traderDoc.exists()) {
+                    const traderData = traderDoc.data();
+                    currentEarnings = traderData.totalEarnings || 0;
+                }
+                
+                // Add profit from this order to total earnings
+                const newTotalEarnings = currentEarnings + profitTotalAmount;
+                
+                await updateDoc(traderRef, {
+                    orders: arrayUnion(docRef.id),
+                    totalEarnings: newTotalEarnings,
+                    lastOrderDate: new Date()
+                });
+
+                // Clear cart
+                localStorage.removeItem('cart');
+                cart = [];
+
+                showNotification(`تم تأكيد الطلب بنجاح! رقم الطلب: ${orderID}`, 'success');
+                
+                // Redirect to profile page after 3 seconds
+                setTimeout(() => {
+                    window.location.href = 'profile.html';
+                }, 3000);
+
+            } catch (error) {
+                console.error('Error creating order:', error);
+                showNotification('حدث خطأ أثناء تأكيد الطلب', 'error');
+            } finally {
+                // Hide loading
+                submitBtn.disabled = false;
+                loadingSpinner.style.display = 'none';
+            }
+        });
+
+        // Real-time validation
+        document.getElementById('customerName').addEventListener('input', () => clearError('customerName'));
+        document.getElementById('customerPhone').addEventListener('input', () => clearError('customerPhone'));
+        document.getElementById('deliveryAddress').addEventListener('input', () => clearError('deliveryAddress'));
+        document.getElementById('city').addEventListener('change', () => clearError('city'));
+        document.getElementById('deliveryTime').addEventListener('change', () => clearError('deliveryTime'));
+
+        // Check authentication state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                displayOrderSummary();
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Initialize page
+        window.addEventListener('load', () => {
+            const storedUser = localStorage.getItem('currentUser');
+            if (!storedUser) {
+                window.location.href = 'login.html';
+            } else {
+                currentUser = JSON.parse(storedUser);
+                displayOrderSummary();
+            }
+        });
+    </script>
+</body>
+</html>
+

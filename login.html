@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - الأنيس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: linear-gradient(135deg, #E7F3FF 0%, #FFFFFF 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(24, 119, 242, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 450px;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .logo h1 {
+            color: #1877F2;
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            text-shadow: 0 2px 4px rgba(24, 119, 242, 0.2);
+        }
+
+        .logo p {
+            color: #65676B;
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .form-title {
+            text-align: center;
+            color: #050505;
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #050505;
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #F0F2F5;
+            border-radius: 12px;
+            font-size: 16px;
+            font-family: 'Cairo', Arial, sans-serif;
+            transition: all 0.3s ease;
+            background: #FFFFFF;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #1877F2;
+            box-shadow: 0 0 0 3px rgba(24, 119, 242, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .form-group input.error {
+            border-color: #FF4757;
+            animation: shake 0.5s ease-in-out;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .form-group .help-text {
+            font-size: 14px;
+            color: #65676B;
+            margin-top: 5px;
+        }
+
+        .error-message {
+            color: #FF4757;
+            font-size: 14px;
+            margin-top: 5px;
+            display: none;
+        }
+
+        .login-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 18px;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Cairo', Arial, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.3);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .signup-link {
+            text-align: center;
+            margin-top: 25px;
+            color: #65676B;
+            font-size: 16px;
+        }
+
+        .signup-link a {
+            color: #1877F2;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        .signup-link a:hover {
+            color: #0E5A8A;
+            text-decoration: underline;
+        }
+
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 16px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #FF4757 0%, #E74C3C 100%);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .loading-spinner {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #FFFFFF;
+            border-top: 2px solid transparent;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .forgot-password {
+            text-align: center;
+            margin-top: 15px;
+        }
+
+        .forgot-password a {
+            color: #1877F2;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+        }
+
+        .forgot-password a:hover {
+            color: #0E5A8A;
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+            .login-container {
+                padding: 30px 20px;
+                margin: 10px;
+            }
+
+            .logo h1 {
+                font-size: 36px;
+            }
+
+            .form-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo">
+            <h1>الأنيس</h1>
+            <p>منصة الدروب شيبنغ الرائدة</p>
+        </div>
+
+        <h2 class="form-title">تسجيل الدخول</h2>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="identifier">معرف الحساب أو رقم الهاتف</label>
+                <input type="text" id="identifier" name="identifier" placeholder="AL-1234 أو 07XXXXXXXXX" required>
+                <div class="help-text">يمكنك استخدام معرف الحساب أو رقم الهاتف للدخول</div>
+                <div class="error-message" id="identifierError"></div>
+            </div>
+
+            <div class="form-group">
+                <label for="password">كلمة المرور</label>
+                <input type="password" id="password" name="password" required>
+                <div class="error-message" id="passwordError"></div>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                تسجيل الدخول
+                <div class="loading-spinner" id="loadingSpinner"></div>
+            </button>
+        </form>
+
+        <div class="forgot-password">
+            <a href="#" id="forgotPasswordLink">نسيت كلمة المرور؟</a>
+        </div>
+
+        <div class="signup-link">
+            ليس لديك حساب؟ <a href="signup.html">إنشاء حساب جديد</a>
+        </div>
+    </div>
+
+    <div class="notification" id="notification"></div>
+
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCZILIIVnTNgNnEDtkEOx1QU3_Ui79KbPY",
+            authDomain: "alanis1-11962.firebaseapp.com",
+            projectId: "alanis1-11962",
+            storageBucket: "alanis1-11962.firebasestorage.app",
+            messagingSenderId: "654645666727",
+            appId: "1:654645666727:web:edbe0f3f4c60654c510c82",
+            measurementId: "G-M0S2MQG1D5"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Form elements
+        const loginForm = document.getElementById('loginForm');
+        const loginBtn = document.getElementById('loginBtn');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const notification = document.getElementById('notification');
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 4000);
+        }
+
+        // Clear error
+        function clearError(fieldId) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            field.classList.remove('error');
+            errorDiv.style.display = 'none';
+        }
+
+        // Show error
+        function showError(fieldId, message) {
+            const field = document.getElementById(fieldId);
+            const errorDiv = document.getElementById(fieldId + 'Error');
+            field.classList.add('error');
+            errorDiv.textContent = message;
+            errorDiv.style.display = 'block';
+        }
+
+        // Check if identifier is trader ID or phone
+        function isTraderID(identifier) {
+            return identifier.startsWith('AL-') && identifier.length === 7;
+        }
+
+        function isPhoneNumber(identifier) {
+            const phoneRegex = /^07\d{9}$/;
+            return phoneRegex.test(identifier);
+        }
+
+        // Find user by trader ID
+        async function findUserByTraderID(traderID) {
+            const q = query(collection(db, 'traders'), where('traderID', '==', traderID));
+            const querySnapshot = await getDocs(q);
+            
+            if (!querySnapshot.empty) {
+                const doc = querySnapshot.docs[0];
+                return { id: doc.id, ...doc.data() };
+            }
+            return null;
+        }
+
+        // Find user by phone
+        async function findUserByPhone(phone) {
+            const q = query(collection(db, 'traders'), where('phone1', '==', phone));
+            const querySnapshot = await getDocs(q);
+            
+            if (!querySnapshot.empty) {
+                const doc = querySnapshot.docs[0];
+                return { id: doc.id, ...doc.data() };
+            }
+            return null;
+        }
+
+        // Validate form
+        function validateForm() {
+            let isValid = true;
+
+            // Clear all errors first
+            ['identifier', 'password'].forEach(clearError);
+
+            // Identifier validation
+            const identifier = document.getElementById('identifier').value.trim();
+            if (!identifier) {
+                showError('identifier', 'معرف الحساب أو رقم الهاتف مطلوب');
+                isValid = false;
+            } else if (!isTraderID(identifier) && !isPhoneNumber(identifier)) {
+                showError('identifier', 'معرف الحساب يجب أن يكون بصيغة AL-1234 أو رقم هاتف صحيح');
+                isValid = false;
+            }
+
+            // Password validation
+            const password = document.getElementById('password').value;
+            if (!password) {
+                showError('password', 'كلمة المرور مطلوبة');
+                isValid = false;
+            }
+
+            return isValid;
+        }
+
+        // Handle form submission
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            if (!validateForm()) {
+                return;
+            }
+
+            // Show loading
+            loginBtn.disabled = true;
+            loadingSpinner.style.display = 'inline-block';
+
+            try {
+                const identifier = document.getElementById('identifier').value.trim();
+                const password = document.getElementById('password').value;
+
+                let userData = null;
+                let email = '';
+
+                // Find user by identifier
+                if (isTraderID(identifier)) {
+                    userData = await findUserByTraderID(identifier);
+                    if (userData) {
+                        email = userData.email;
+                    }
+                } else if (isPhoneNumber(identifier)) {
+                    userData = await findUserByPhone(identifier);
+                    if (userData) {
+                        email = userData.email;
+                    }
+                }
+
+                if (!userData) {
+                    showNotification('المستخدم غير موجود', 'error');
+                    return;
+                }
+
+                // Sign in with Firebase Auth
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                const user = userCredential.user;
+
+                // Store user data in localStorage for easy access
+                localStorage.setItem('currentUser', JSON.stringify({
+                    uid: user.uid,
+                    traderID: userData.traderID,
+                    storeName: userData.storeName,
+                    phone1: userData.phone1,
+                    email: userData.email
+                }));
+
+                showNotification('تم تسجيل الدخول بنجاح!', 'success');
+                
+                // Redirect to main page after 1 second
+                setTimeout(() => {
+                    window.location.href = 'index.html';
+                }, 1000);
+
+            } catch (error) {
+                console.error('Error signing in:', error);
+                let errorMessage = 'حدث خطأ أثناء تسجيل الدخول';
+                
+                if (error.code === 'auth/user-not-found') {
+                    errorMessage = 'المستخدم غير موجود';
+                } else if (error.code === 'auth/wrong-password') {
+                    errorMessage = 'كلمة المرور غير صحيحة';
+                } else if (error.code === 'auth/invalid-email') {
+                    errorMessage = 'البيانات غير صحيحة';
+                } else if (error.code === 'auth/too-many-requests') {
+                    errorMessage = 'تم تجاوز عدد المحاولات المسموح، حاول لاحقاً';
+                }
+                
+                showNotification(errorMessage, 'error');
+            } finally {
+                // Hide loading
+                loginBtn.disabled = false;
+                loadingSpinner.style.display = 'none';
+            }
+        });
+
+        // Real-time validation
+        document.getElementById('identifier').addEventListener('input', () => clearError('identifier'));
+        document.getElementById('password').addEventListener('input', () => clearError('password'));
+
+        // Forgot password functionality
+        document.getElementById('forgotPasswordLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            showNotification('يرجى التواصل مع الإدارة لاستعادة كلمة المرور', 'error');
+        });
+
+        // Check if user is already logged in
+        window.addEventListener('load', () => {
+            const currentUser = localStorage.getItem('currentUser');
+            if (currentUser) {
+                // User is already logged in, redirect to main page
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>
+

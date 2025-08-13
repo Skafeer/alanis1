@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الملف الشخصي - الأنيس</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', Arial, sans-serif;
+            background: #F0F2F5;
+            min-height: 100vh;
+        }
+
+        /* Header Styles */
+        .header {
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            color: #FFFFFF;
+            padding: 15px 0;
+            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.2);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 700;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-item {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 600;
+            padding: 10px 15px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Main Content */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        .profile-header {
+            background: #FFFFFF;
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .profile-info {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .profile-avatar {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 48px;
+            color: #FFFFFF;
+            font-weight: 700;
+        }
+
+        .profile-details h2 {
+            color: #050505;
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .profile-details p {
+            color: #65676B;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .trader-id {
+            background: #E7F3FF;
+            color: #1877F2;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #FFFFFF;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            animation: slideUp 0.6s ease-out;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.15);
+        }
+
+        .stat-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            color: #1877F2;
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #65676B;
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        /* Tabs */
+        .tabs-container {
+            background: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            animation: slideUp 0.6s ease-out 0.2s both;
+        }
+
+        .tabs-header {
+            display: flex;
+            background: #F0F2F5;
+            border-bottom: 1px solid #E4E6EA;
+        }
+
+        .tab-btn {
+            flex: 1;
+            background: none;
+            border: none;
+            padding: 20px;
+            font-family: 'Cairo', Arial, sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #65676B;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .tab-btn.active {
+            background: #FFFFFF;
+            color: #1877F2;
+            border-bottom: 3px solid #1877F2;
+        }
+
+        .tab-btn:hover {
+            background: #E7F3FF;
+            color: #1877F2;
+        }
+
+        .tab-content {
+            padding: 30px;
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Orders Table */
+        .orders-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 15px;
+            text-align: right;
+            border-bottom: 1px solid #F0F2F5;
+        }
+
+        .orders-table th {
+            background: #F8F9FA;
+            color: #050505;
+            font-weight: 600;
+        }
+
+        .orders-table td {
+            color: #65676B;
+        }
+
+        .order-status {
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status-processing {
+            background: #D1ECF1;
+            color: #0C5460;
+        }
+
+        .status-shipped {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        .status-delivered {
+            background: #D1E7DD;
+            color: #0F5132;
+        }
+
+        .status-cancelled {
+            background: #F8D7DA;
+            color: #721C24;
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 50px;
+            color: #65676B;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+            opacity: 0.5;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
+
+        /* Loading State */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #65676B;
+            font-size: 18px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #F0F2F5;
+            border-top: 4px solid #1877F2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Enhanced Notification System */
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 20px;
+            border-radius: 12px;
+            color: #FFFFFF;
+            font-weight: 600;
+            font-size: 16px;
+            z-index: 1000;
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            max-width: 350px;
+            word-wrap: break-word;
+        }
+
+        .notification.success {
+            background: linear-gradient(135deg, #2ECC71 0%, #27AE60 100%);
+        }
+
+        .notification.error {
+            background: linear-gradient(135deg, #FF4757 0%, #E74C3C 100%);
+        }
+
+        .notification.warning {
+            background: linear-gradient(135deg, #F39C12 0%, #E67E22 100%);
+        }
+
+        .notification.info {
+            background: linear-gradient(135deg, #3498DB 0%, #2980B9 100%);
+        }
+
+        .notification.show {
+            transform: translateX(0);
+        }
+
+        .notification .close-btn {
+            background: none;
+            border: none;
+            color: #FFFFFF;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            float: left;
+            margin-right: 10px;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        .notification .close-btn:hover {
+            opacity: 1;
+        }
+
+        /* Enhanced Loading States */
+        .loading {
+            text-align: center;
+            padding: 50px;
+            color: #65676B;
+            font-size: 18px;
+        }
+
+        .loading-spinner {
+            width: 40px;
+            height: 40px;
+            border: 4px solid #F0F2F5;
+            border-top: 4px solid #1877F2;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        .loading-dots {
+            display: inline-block;
+            animation: dots 1.5s infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60%, 100% { content: '...'; }
+        }
+
+        /* Refresh Button */
+        .refresh-btn {
+            background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%);
+            color: #FFFFFF;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+        }
+
+        .refresh-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(24, 119, 242, 0.3);
+        }
+
+        .refresh-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px;
+            }
+
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .profile-info {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+
+            .tabs-header {
+                flex-direction: column;
+            }
+
+            .orders-table {
+                font-size: 14px;
+
+
+            }
+
+            .orders-table th,
+            .orders-table td {
+                padding: 10px 8px;
+            }
+
+            .logo h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>الأنيس</h1>
+            </div>
+
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">الرئيسية</a>
+                <a href="cart.html" class="nav-item">السلة</a>
+                <a href="profile.html" class="nav-item active">الملف الشخصي</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Profile Header -->
+        <div class="profile-header">
+            <div class="profile-info">
+                <div class="profile-avatar" id="profileAvatar">
+                    T
+                </div>
+                <div class="profile-details">
+                    <h2 id="storeName">اسم المتجر</h2>
+                    <p><strong>رقم الهاتف:</strong> <span id="phoneNumber">-</span></p>
+                    <p><strong>العنوان:</strong> <span id="address">-</span></p>
+                    <p><strong>تاريخ التسجيل:</strong> <span id="joinDate">-</span></p>
+                    <div class="trader-id" id="traderID">AL-0000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Stats Grid -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">💰</div>
+                <div class="stat-value" id="totalEarnings">0</div>
+                <div class="stat-label">إجمالي الأرباح (دينار)</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">📦</div>
+                <div class="stat-value" id="totalOrders">0</div>
+                <div class="stat-label">إجمالي الطلبات</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">⏳</div>
+                <div class="stat-value" id="pendingOrders">0</div>
+                <div class="stat-label">الطلبات المعلقة</div>
+            </div>
+            
+            <div class="stat-card">
+                <div class="stat-icon">✅</div>
+                <div class="stat-value" id="completedOrders">0</div>
+                <div class="stat-label">الطلبات المكتملة</div>
+            </div>
+        </div>
+
+        <!-- Tabs Container -->
+        <div class="tabs-container">
+            <div class="tabs-header">
+                <button class="tab-btn active" onclick="switchTab('orders')">طلباتي</button>
+                <button class="tab-btn" onclick="switchTab('earnings')">الأرباح</button>
+                <button class="tab-btn" onclick="switchTab('settings')">الإعدادات</button>
+            </div>
+
+            <!-- Orders Tab -->
+            <div class="tab-content active" id="ordersTab">
+                <h3>طلباتي الأخيرة</h3>
+                
+                <div class="loading" id="ordersLoading">
+                    <div class="loading-spinner"></div>
+                    <p>جاري تحميل الطلبات...</p>
+                </div>
+
+                <div id="ordersContent" style="display: none;">
+                    <table class="orders-table" id="ordersTable">
+                        <thead>
+                            <tr>
+                                <th>رقم الطلب</th>
+                                <th>اسم العميل</th>
+                                <th>المجموع</th>
+                                <th>الحالة</th>
+                                <th>التاريخ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ordersTableBody">
+                            <!-- Orders will be added here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="empty-state" id="ordersEmpty" style="display: none;">
+                    <div class="empty-state-icon">📦</div>
+                    <h3>لا توجد طلبات</h3>
+                    <p>لم تقم بإنشاء أي طلبات بعد</p>
+                </div>
+            </div>
+
+            <!-- Earnings Tab -->
+            <div class="tab-content" id="earningsTab">
+                <h3>تفاصيل الأرباح</h3>
+                
+                <div class="loading" id="earningsLoading">
+                    <div class="loading-spinner"></div>
+                    <p>جاري تحميل بيانات الأرباح...</p>
+                </div>
+
+                <div id="earningsContent" style="display: none;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">💵</div>
+                            <div class="stat-value" id="monthlyEarnings">0</div>
+                            <div class="stat-label">أرباح هذا الشهر</div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-value" id="averageOrderValue">0</div>
+                            <div class="stat-label">متوسط قيمة الطلب</div>
+                        </div>
+                    </div>
+
+                    <p style="color: #65676B; margin-top: 20px;">
+                        <strong>ملاحظة:</strong> يتم حساب الأرباح بناءً على نسبة مئوية من قيمة كل طلب مكتمل. 
+                        سيتم تحويل الأرباح إلى حسابك المصرفي شهرياً.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Settings Tab -->
+            <div class="tab-content" id="settingsTab">
+                <h3>إعدادات الحساب</h3>
+                
+                <form id="settingsForm">
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="display: block; color: #050505; font-weight: 600; margin-bottom: 8px;">اسم المتجر</label>
+                        <input type="text" id="settingsStoreName" style="width: 100%; padding: 15px; border: 2px solid #F0F2F5; border-radius: 12px; font-size: 16px;">
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="display: block; color: #050505; font-weight: 600; margin-bottom: 8px;">العنوان</label>
+                        <textarea id="settingsAddress" style="width: 100%; padding: 15px; border: 2px solid #F0F2F5; border-radius: 12px; font-size: 16px; min-height: 100px; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <div class="form-group" style="margin-bottom: 20px;">
+                        <label style="display: block; color: #050505; font-weight: 600; margin-bottom: 8px;">رقم الهاتف الثانوي</label>
+                        <input type="tel" id="settingsPhone2" placeholder="07XXXXXXXXX" style="width: 100%; padding: 15px; border: 2px solid #F0F2F5; border-radius: 12px; font-size: 16px;">
+                    </div>
+                    
+                    <button type="submit" style="background: linear-gradient(135deg, #1877F2 0%, #0E5A8A 100%); color: #FFFFFF; border: none; padding: 15px 30px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.3s ease;">
+                        حفظ التغييرات
+                    </button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Notification -->
+    <div class="notification" id="notification"></div>
+
+    <script type="module">
+        // Import Firebase modules
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+        import { getFirestore, doc, getDoc, updateDoc, collection, query, where, getDocs, orderBy } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyCZILIIVnTNgNnEDtkEOx1QU3_Ui79KbPY",
+            authDomain: "alanis1-11962.firebaseapp.com",
+            projectId: "alanis1-11962",
+            storageBucket: "alanis1-11962.firebasestorage.app",
+            messagingSenderId: "654645666727",
+            appId: "1:654645666727:web:edbe0f3f4c60654c510c82",
+            measurementId: "G-M0S2MQG1D5"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Global variables
+        let currentUser = JSON.parse(localStorage.getItem('currentUser') || '{}');
+        let userOrders = [];
+
+        // DOM elements
+        const notification = document.getElementById('notification');
+
+        // Show notification
+        function showNotification(message, type) {
+            notification.textContent = message;
+            notification.className = `notification ${type}`;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+
+        // Switch tabs
+        window.switchTab = function(tabName) {
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+            // Add active class to selected tab
+            event.target.classList.add('active');
+            document.getElementById(tabName + 'Tab').classList.add('active');
+
+            // Load tab content
+            if (tabName === 'orders') {
+                loadOrders();
+            } else if (tabName === 'earnings') {
+                loadEarnings();
+            } else if (tabName === 'settings') {
+                loadSettings();
+            }
+        };
+
+        // Load user profile
+        async function loadProfile() {
+            try {
+                console.log('Loading profile for user:', currentUser.uid);
+                const userDoc = await getDoc(doc(db, 'traders', currentUser.uid));
+                
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+                    console.log('User data loaded:', userData);
+                    
+                    // Update profile display
+                    document.getElementById('storeName').textContent = userData.storeName || 'اسم المتجر';
+                    document.getElementById('phoneNumber').textContent = userData.phone1 || '-';
+                    document.getElementById('address').textContent = userData.address || '-';
+                    document.getElementById('traderID').textContent = userData.traderID || 'AL-0000';
+                    
+                    // Set profile avatar
+                    const avatar = document.getElementById('profileAvatar');
+                    avatar.textContent = userData.storeName ? userData.storeName.charAt(0) : 'T';
+                    
+                    // Format join date
+                    if (userData.createdAt) {
+                        const joinDate = userData.createdAt.toDate ? userData.createdAt.toDate() : new Date(userData.createdAt);
+                        document.getElementById('joinDate').textContent = joinDate.toLocaleDateString('ar-EG');
+                    }
+                    
+                    // Update total earnings from Firebase directly
+                    const totalEarnings = userData.totalEarnings || 0;
+                    document.getElementById('totalEarnings').textContent = Math.round(totalEarnings).toLocaleString();
+                    
+                    console.log('Profile loaded successfully, total earnings:', totalEarnings);
+                } else {
+                    console.error('User document not found');
+                    showNotification('لم يتم العثور على بيانات المستخدم', 'error');
+                }
+            } catch (error) {
+                console.error('Error loading profile:', error);
+                showNotification('حدث خطأ في تحميل الملف الشخصي', 'error');
+            }
+        }
+
+        // Load orders
+        async function loadOrders() {
+            const ordersLoading = document.getElementById('ordersLoading');
+            const ordersContent = document.getElementById('ordersContent');
+            const ordersEmpty = document.getElementById('ordersEmpty');
+            const ordersTableBody = document.getElementById('ordersTableBody');
+
+            try {
+                ordersLoading.style.display = 'block';
+                ordersContent.style.display = 'none';
+                ordersEmpty.style.display = 'none';
+
+                console.log('Loading orders for trader UID:', currentUser.uid);
+
+                // First try with orderBy, if it fails, try without
+                let q;
+                try {
+                    q = query(
+                        collection(db, 'orders'),
+                        where('traderUID', '==', currentUser.uid),
+                        orderBy('createdAt', 'desc')
+                    );
+                } catch (indexError) {
+                    console.warn('OrderBy failed, trying without ordering:', indexError);
+                    // Fallback: query without orderBy if index doesn't exist
+                    q = query(
+                        collection(db, 'orders'),
+                        where('traderUID', '==', currentUser.uid)
+                    );
+                }
+                
+                const querySnapshot = await getDocs(q);
+                userOrders = [];
+                
+                querySnapshot.forEach((doc) => {
+                    const orderData = doc.data();
+                    console.log('Order found:', doc.id, orderData);
+                    userOrders.push({ id: doc.id, ...orderData });
+                });
+
+                // Sort orders manually if we couldn't use orderBy
+                userOrders.sort((a, b) => {
+                    const dateA = a.createdAt?.toDate ? a.createdAt.toDate() : new Date(a.createdAt || 0);
+                    const dateB = b.createdAt?.toDate ? b.createdAt.toDate() : new Date(b.createdAt || 0);
+                    return dateB - dateA; // Descending order
+                });
+
+                console.log('Orders loaded:', userOrders.length, 'orders found');
+
+                if (userOrders.length === 0) {
+                    ordersEmpty.style.display = 'block';
+                    console.log('No orders found for this trader');
+                } else {
+                    // Clear table body
+                    ordersTableBody.innerHTML = '';
+                    
+                    // Add orders to table
+                    userOrders.forEach(order => {
+                        const row = document.createElement('tr');
+                        
+                        const statusText = getStatusText(order.status);
+                        const statusClass = `status-${order.status}`;
+                        const orderDate = order.createdAt?.toDate ? order.createdAt.toDate() : new Date(order.createdAt || Date.now());
+                        
+                        // Calculate profit for this order
+                        let orderProfit = 0;
+                        if (order.profitTotal) {
+                            orderProfit = order.profitTotal;
+                        } else if (order.items && Array.isArray(order.items)) {
+                            order.items.forEach(item => {
+                                const profit = item.profit || 0;
+                                const quantity = item.quantity || 1;
+                                orderProfit += profit * quantity;
+                            });
+                        } else {
+                            orderProfit = (order.total || 0) * 0.1;
+                        }
+                        
+                        row.innerHTML = `
+                            <td>${order.orderID || order.id}</td>
+                            <td>${order.customerName || 'غير محدد'}</td>
+                            <td>
+                                <div style="font-weight: 600;">${(order.total || 0).toLocaleString()} دينار</div>
+                                <div style="font-size: 12px; color: #2ECC71;">ربحك: ${Math.round(orderProfit).toLocaleString()} دينار</div>
+                            </td>
+                            <td><span class="order-status ${statusClass}">${statusText}</span></td>
+                            <td>${orderDate.toLocaleDateString('ar-EG')}</td>
+                        `;
+                        
+                        ordersTableBody.appendChild(row);
+                    });
+                    
+                    ordersContent.style.display = 'block';
+                }
+
+                // Update stats
+                updateOrderStats();
+
+            } catch (error) {
+                console.error('Error loading orders:', error);
+                console.error('Error details:', error.message, error.code);
+                
+                // Show more specific error message
+                let errorMessage = 'حدث خطأ في تحميل الطلبات';
+                if (error.code === 'permission-denied') {
+                    errorMessage = 'ليس لديك صلاحية لعرض الطلبات';
+                } else if (error.code === 'failed-precondition') {
+                    errorMessage = 'خطأ في إعدادات قاعدة البيانات';
+                }
+                
+                showNotification(errorMessage, 'error');
+                ordersEmpty.style.display = 'block';
+                
+                // Show error details in empty state
+                const emptyElement = document.getElementById('ordersEmpty');
+                if (emptyElement) {
+                    emptyElement.innerHTML = `
+                        <div style="text-align: center; padding: 40px;">
+                            <div style="font-size: 48px; margin-bottom: 20px;">❌</div>
+                            <h3 style="color: #FF4757; margin-bottom: 10px;">خطأ في تحميل الطلبات</h3>
+                            <p style="color: #65676B; margin-bottom: 20px;">${errorMessage}</p>
+                            <p style="font-size: 12px; color: #999;">تفاصيل الخطأ: ${error.message}</p>
+                            <button onclick="loadOrders()" style="background: #1877F2; color: white; border: none; padding: 10px 20px; border-radius: 8px; margin-top: 15px; cursor: pointer;">إعادة المحاولة</button>
+                        </div>
+                    `;
+                }
+            } finally {
+                ordersLoading.style.display = 'none';
+            }
+        }
+
+        // Get status text in Arabic
+        function getStatusText(status) {
+            const statusMap = {
+                'pending': 'معلق',
+                'processing': 'قيد المعالجة',
+                'shipped': 'تم الشحن',
+                'delivered': 'تم التسليم',
+                'cancelled': 'ملغي'
+            };
+            return statusMap[status] || status;
+        }
+
+        // Update order statistics
+        function updateOrderStats() {
+            const totalOrders = userOrders.length;
+            const pendingOrders = userOrders.filter(order => order.status === 'pending').length;
+            const completedOrders = userOrders.filter(order => order.status === 'delivered').length;
+
+            // Calculate total earnings from all completed orders
+            let totalEarnings = 0;
+            const completedOrdersList = userOrders.filter(order => order.status === 'delivered');
+            
+            completedOrdersList.forEach(order => {
+                if (order.profitTotal) {
+                    // Use new profit system
+                    totalEarnings += order.profitTotal;
+                } else if (order.items && Array.isArray(order.items)) {
+                    // Fallback: calculate from items for old orders
+                    order.items.forEach(item => {
+                        const profit = item.profit || 0;
+                        const quantity = item.quantity || 1;
+                        totalEarnings += profit * quantity;
+                    });
+                } else {
+                    // Fallback: use old 10% commission for very old orders
+                    totalEarnings += order.total * 0.1;
+                }
+            });
+
+            document.getElementById('totalOrders').textContent = totalOrders;
+            document.getElementById('pendingOrders').textContent = pendingOrders;
+            document.getElementById('completedOrders').textContent = completedOrders;
+            document.getElementById('totalEarnings').textContent = Math.round(totalEarnings).toLocaleString();
+        }
+
+        // Load earnings
+        function loadEarnings() {
+            const earningsLoading = document.getElementById('earningsLoading');
+            const earningsContent = document.getElementById('earningsContent');
+
+            earningsLoading.style.display = 'block';
+            earningsContent.style.display = 'none';
+
+            setTimeout(() => {
+                // Calculate earnings from completed orders using new profit system
+                const completedOrders = userOrders.filter(order => order.status === 'delivered');
+                
+                // Calculate total earnings using profitTotal field from new system
+                let totalEarnings = 0;
+                completedOrders.forEach(order => {
+                    if (order.profitTotal) {
+                        // Use new profit system
+                        totalEarnings += order.profitTotal;
+                    } else if (order.items && Array.isArray(order.items)) {
+                        // Fallback: calculate from items for old orders
+                        order.items.forEach(item => {
+                            const profit = item.profit || 0;
+                            const quantity = item.quantity || 1;
+                            totalEarnings += profit * quantity;
+                        });
+                    } else {
+                        // Fallback: use old 10% commission for very old orders
+                        totalEarnings += order.total * 0.1;
+                    }
+                });
+                
+                // Calculate monthly earnings (current month)
+                const currentMonth = new Date().getMonth();
+                const currentYear = new Date().getFullYear();
+                const monthlyOrders = completedOrders.filter(order => {
+                    const orderDate = order.createdAt.toDate ? order.createdAt.toDate() : new Date(order.createdAt);
+                    return orderDate.getMonth() === currentMonth && orderDate.getFullYear() === currentYear;
+                });
+                
+                let monthlyEarnings = 0;
+                monthlyOrders.forEach(order => {
+                    if (order.profitTotal) {
+                        monthlyEarnings += order.profitTotal;
+                    } else if (order.items && Array.isArray(order.items)) {
+                        order.items.forEach(item => {
+                            const profit = item.profit || 0;
+                            const quantity = item.quantity || 1;
+                            monthlyEarnings += profit * quantity;
+                        });
+                    } else {
+                        monthlyEarnings += order.total * 0.1;
+                    }
+                });
+                
+                // Calculate average order value
+                const averageOrderValue = completedOrders.length > 0 ? 
+                    completedOrders.reduce((sum, order) => sum + order.total, 0) / completedOrders.length : 0;
+
+                // Update total earnings in the main stats
+                document.getElementById('totalEarnings').textContent = Math.round(totalEarnings).toLocaleString();
+                document.getElementById('monthlyEarnings').textContent = Math.round(monthlyEarnings).toLocaleString();
+                document.getElementById('averageOrderValue').textContent = Math.round(averageOrderValue).toLocaleString();
+
+                earningsLoading.style.display = 'none';
+                earningsContent.style.display = 'block';
+            }, 1000);
+        }
+
+        // Load settings
+        async function loadSettings() {
+            try {
+                const userDoc = await getDoc(doc(db, 'traders', currentUser.uid));
+                
+                if (userDoc.exists()) {
+                    const userData = userDoc.data();
+                    
+                    document.getElementById('settingsStoreName').value = userData.storeName || '';
+                    document.getElementById('settingsAddress').value = userData.address || '';
+                    document.getElementById('settingsPhone2').value = userData.phone2 || '';
+                }
+            } catch (error) {
+                console.error('Error loading settings:', error);
+                showNotification('حدث خطأ في تحميل الإعدادات', 'error');
+            }
+        }
+
+        // Handle settings form submission
+        document.getElementById('settingsForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            try {
+                const storeName = document.getElementById('settingsStoreName').value.trim();
+                const address = document.getElementById('settingsAddress').value.trim();
+                const phone2 = document.getElementById('settingsPhone2').value.trim();
+
+                // Validate phone2 if provided
+                if (phone2 && !/^07\d{9}$/.test(phone2)) {
+                    showNotification('رقم الهاتف الثانوي غير صحيح', 'error');
+                    return;
+                }
+
+                // Update user document
+                await updateDoc(doc(db, 'traders', currentUser.uid), {
+                    storeName: storeName,
+                    address: address,
+                    phone2: phone2,
+                    updatedAt: new Date()
+                });
+
+                // Update localStorage
+                currentUser.storeName = storeName;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                // Reload profile
+                loadProfile();
+
+                showNotification('تم حفظ التغييرات بنجاح', 'success');
+
+            } catch (error) {
+                console.error('Error updating settings:', error);
+                showNotification('حدث خطأ أثناء حفظ التغييرات', 'error');
+            }
+        });
+
+        // Check authentication state
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                loadProfile();
+                loadOrders();
+            } else {
+                window.location.href = 'login.html';
+            }
+        });
+
+        // Initialize page
+        window.addEventListener('load', () => {
+            const storedUser = localStorage.getItem('currentUser');
+            if (!storedUser) {
+                console.log('No stored user found, redirecting to login');
+                window.location.href = 'login.html';
+            } else {
+                currentUser = JSON.parse(storedUser);
+                console.log('Current user loaded from localStorage:', currentUser);
+                
+                // Ensure we have a valid UID
+                if (!currentUser.uid) {
+                    console.error('No UID found in currentUser, redirecting to login');
+                    localStorage.removeItem('currentUser');
+                    window.location.href = 'login.html';
+                    return;
+                }
+                
+                loadProfile();
+                loadOrders();
+            }
+        });
+    </script>
+</body>
+</html>
+
